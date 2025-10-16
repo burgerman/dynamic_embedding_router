@@ -1,0 +1,16 @@
+# Configuration for Pluggable RAG Data Sources
+# Each source represents a distinct vector store with its own embedding model.
+rag_sources:
+  - id: "tech_docs"
+    description: "Technical product documentation, API references, software design guides, and engineering best practices for software development."
+    embedding_model_name: "all-MiniLM-L6-v2"
+    embedding_dim: 384
+    # Replace with your actual Vector Search endpoint details
+    connector: "vertexai://projects/YOUR_PROJECT_ID/locations/YOUR_LOCATION/indexEndpoints/YOUR_TECH_ENDPOINT_ID"
+
+  - id: "hr_policies"
+    description: "Human Resources (HR) policies, employee handbooks, benefits information, corporate conduct guidelines, and leave policies."
+    embedding_model_name: "gemini-embedding-001" # This is a conceptual name for a gemini family embedding model
+    embedding_dim: 768 # Note: embedding-004 is 768. Older models varied. Adjust as needed.
+    # Replace with your actual Vector Search endpoint details
+    connector: "vertexai://projects/YOUR_PROJECT_ID/locations/YOUR_LOCATION/indexEndpoints/YOUR_HR_ENDPOINT_ID"

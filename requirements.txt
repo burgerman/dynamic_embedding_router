@@ -1,0 +1,13 @@
+# Agent Development Kit
+google-adk>=1.16.0
+# Generative AI Kit
+google-genai>=1.45.0
+#Google Cloud & Vertex AI SDKs
+google-cloud-aiplatform>=1.121.0
+
+# Embedding Models
+sentence-transformers>=2.2.0
+# Configuration and utilities
+pyyaml>=6.0
+protobuf~=5.29.5
+python-dotenv~=1.1.1
