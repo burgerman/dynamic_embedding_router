@@ -106,3 +106,4 @@ dmypy.json
 # IDEs
 .idea/
 .vscode/
+.idea
