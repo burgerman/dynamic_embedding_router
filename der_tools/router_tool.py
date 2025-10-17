@@ -32,8 +32,8 @@ def route_to_source(query: str, sources: list[dict]) -> str:
     prompt = ROUTER_PROMPT_TEMPLATE.format(sources_formatted=sources_formatted, query=query)
     contents = types.Content(role='user', parts=[types.Part.from_text(text=f"{prompt}")])
     # Initialize the model (ensure API key is configured)
-    ai_client = genai.Client(api_key=os.environ.get('API_KEY'))
-    response = ai_client.models.generate_content(model="gemini-2.5-flash", contents=contents)
+    ai_client = genai.Client(api_key=os.getenv('GOOGLE_API_KEY'))
+    response = ai_client.models.generate_content(model=GOOGLE_MODEL, contents=contents)
 
     # Clean up the response to get only the ID
     selected_id = response.text.strip()

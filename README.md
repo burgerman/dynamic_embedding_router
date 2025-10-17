@@ -15,7 +15,6 @@ This project demonstrates a sophisticated Retrieval-Augmented Generation (RAG) s
 ```
 /dynamic_embedding_router
 |-- config.yaml             # Configuration for RAG sources and embedding models
-|-- main.py                 # Main entry point for the application
 |-- requirements.txt        # Python dependencies
 |-- der_tools/              # Core agent tools
 |   |-- __init__.py
@@ -23,8 +22,7 @@ This project demonstrates a sophisticated Retrieval-Augmented Generation (RAG) s
 |   |-- constant.py         # Shared constants
 |   |-- registry_tool.py    # Tool for reading RAG source configurations
 |   |-- retriever_tool.py   # Tool for retrieving documents from Vector Search
-|   |-- router_tool.py      # Tool for routing queries to the correct source
-|   `-- .env                # For environment variables like API_KEY
+|   `-- router_tool.py      # Tool for routing queries to the correct source
 `-- README.md
 ```
 
@@ -40,11 +38,11 @@ This project demonstrates a sophisticated Retrieval-Augmented Generation (RAG) s
 
 3. **Configure Environment Variables**:
 
-   - Create a `.env` file inside the `der_tools` directory.
-   - Add your Google API key to the `.env` file:
+   - The agent requires a Google API key. You can set the `GOOGLE_API_KEY` environment variable in your shell, or create a `.env` file in the project root.
+   - If you create a `.env` file, add your Google API key to it:
 
      ```
-     API_KEY=your_google_api_key_here
+     GOOGLE_API_KEY=your_google_api_key_here
      ```
 
 4. **Configure RAG Sources**:
@@ -64,27 +62,25 @@ This project demonstrates a sophisticated Retrieval-Augmented Generation (RAG) s
 
 ## How to Run
 
-Execute the `main.py` script from the project root directory:
+Run the agent from the terminal using the ADK CLI:
 
 ```bash
-python main.py
+adk run der_tools
 ```
 
-The script will prompt you to enter a query. The agent will then process it, route it to the appropriate data source, retrieve relevant documents, and generate a final answer.
+Once the agent is running, you can type your queries in the terminal. To exit, type `exit`.
 
 ### Example
 
-```
-Please enter your query: What is the company's policy on remote work?
+```bash
+$ adk run der_tools
 
-⚙️  Loading RAG sources from config...
-✅ Found 2 routable source(s).
-🧠 Routing query: 'What is the company's policy on remote work?'
-✅ Routed to source: 'hr_policies'
-🔎 Retrieving documents for query from source 'hr_policies'...
-   - Using Google AI model: gemini-embedding-001
-✅ Retrieved 5 document IDs.
+You: What is the company's policy on remote work?
+Agent: 
 
 Final Answer:
 Based on the retrieved documents, the company offers flexible remote work options...
+
+You: exit
+Exiting chat.
 ```
