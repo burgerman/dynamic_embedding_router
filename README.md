@@ -36,14 +36,18 @@ This project demonstrates a sophisticated Retrieval-Augmented Generation (RAG) s
    pip install -r requirements.txt
    ```
 
-3. **Configure Environment Variables**:
+   3. **Configure Environment Variables**:
 
-   - The agent requires a Google API key. You can set the `GOOGLE_API_KEY` environment variable in your shell, or create a `.env` file in the project root.
-   - If you create a `.env` file, add your Google API key to it:
+      - The agent requires a Google API key. You can set the `GOOGLE_API_KEY` environment variable in your shell, or create a `.env` file in the project root.
+      - If you create a `.env` file, add your Google API key to it:
 
-     ```
-     GOOGLE_API_KEY=your_google_api_key_here
-     ```
+        ```
+        GOOGLE_API_KEY=your_google_api_key_here
+        ```
+      - You can also add a certain Google Model to it
+        ```
+        GOOGLE_MODEL=gemini-2.5-pro
+        ```
 
 4. **Configure RAG Sources**:
 
